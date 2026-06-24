@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priming Callout</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    background: transparent;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0px rgba(36,110,255,0.0), 0 4px 20px rgba(36,110,255,0.10); }
+    50%       { box-shadow: 0 0 0 5px rgba(36,110,255,0.15), 0 4px 32px rgba(36,110,255,0.22); }
+  }
+  @keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    30%      { transform: translateY(-6px); }
+    60%      { transform: translateY(-2px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .callout-box {
+    width: 100%;
+    background: #0A3DA6;
+    animation:
+      slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+      pulseGlow 3s ease-in-out 0.6s infinite;
+    border-radius: 12px;
+    border-left: 6px solid #246EFF;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .icon-wrap {
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+    animation: iconBounce 1s ease-in-out 0.8s 2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .callout-content {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .callout-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: #246EFF;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 4px;
+    animation: fadeUp 0.4s ease 0.4s both;
+    align-self: flex-start;
+  }
+
+  .callout-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.65;
+    animation: fadeUp 0.4s ease 0.55s both;
+  }
+
+  .callout-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeUp 0.4s ease 0.7s both;
+  }
+
+  .callout-bullet {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 10px 12px;
+  }
+
+  .bullet-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0A3DA6;
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .bullet-text {
+    font-size: 16px;
+    color: #E8EFFF;
+    line-height: 1.6;
+  }
+
+  .bullet-text strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .callout-footer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: rgba(36,110,255,0.25);
+    border-radius: 8px;
+    border: 1px solid rgba(36,110,255,0.4);
+    padding: 10px 12px;
+    animation: fadeUp 0.4s ease 0.85s both;
+  }
+
+  .footer-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .footer-text {
+    font-size: 15px;
+    color: #E8EFFF;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .callout-box {
+      padding: 1.1rem 1rem;
+      gap: 10px;
+      border-radius: 10px;
+    }
+    .icon-wrap { font-size: 26px; }
+    .callout-title { font-size: 15px; }
+    .bullet-text { font-size: 14px; }
+    .footer-text { font-size: 14px; }
+    .callout-bullet { padding: 9px 10px; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="callout-box" role="alert">
+    <div class="icon-wrap" aria-hidden="true">⚠️</div>
+    <div class="callout-content">
+      <div class="callout-badge">Do Not Skip</div>
+      <p class="callout-title">Properly priming the lines with clean water is essential to the sanitization process.</p>
+      <div class="callout-bullets">
+        <div class="callout-bullet">
+          <span class="bullet-tag">SU 2.0</span>
+          <span class="bullet-text">While holding a container under the nozzle, you will need to prime all flavor and enhancement lines exactly <strong>8 times</strong> to fully flush them with hot water.</span>
+        </div>
+        <div class="callout-bullet">
+          <span class="bullet-tag">CT 1.5</span>
+          <span class="bullet-text">While holding a container under the nozzle, you will need to prime all flavor and enhancement lines for exactly <strong>1 minute and 20 seconds each</strong> to fully flush them with hot water.</span>
+        </div>
+      </div>
+      <div class="callout-footer">
+        <span class="footer-icon">⏱️</span>
+        <span class="footer-text">Skipping or rushing this step can compromise the sanitization process. Make sure to complete the full amount for your machine.</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
